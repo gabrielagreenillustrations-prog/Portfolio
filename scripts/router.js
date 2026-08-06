@@ -43,12 +43,39 @@ function renderProject(id) {
         ? '<img id="ph-img" src="' + src + '" alt="' + p.title + '"/>'
         : '<div class="proj-hero-fill">' + p.title + '</div>');
   }
-  document.getElementById('ph-eye').textContent   = p.eye;
-  document.getElementById('ph-title').textContent = p.title;
-  document.getElementById('ph-lead').textContent  = p.lead;
-  document.getElementById('ph-meta').innerHTML = p.meta.map(function(m){
-    return '<div class="proj-meta-item"><h4>' + m.l + '</h4><p>' + m.v + '</p></div>';
-  }).join('');
+  var header = document.getElementById('ph-header');
+  if (p.context) {
+    // New two-column intro: title · description · (context + problem/outcome) | role/timeline/team
+    header.classList.add('proj-header--intro');
+    var po = ''
+      + (p.problem ? '<div class="proj-po-item"><h4 class="proj-po-label">Problem</h4><p class="proj-po-desc">' + p.problem + '</p></div>' : '')
+      + (p.outcome ? '<div class="proj-po-item"><h4 class="proj-po-label">Outcome</h4><p class="proj-po-desc">' + p.outcome + '</p></div>' : '');
+    var side = p.meta.map(function(m){
+      return '<div class="proj-side-item"><h4>' + m.l + '</h4><p>' + m.v + '</p></div>';
+    }).join('');
+    header.innerHTML =
+        '<h1 class="proj-title">' + p.title + '</h1>'
+      + '<p class="proj-intro-desc">' + p.lead + '</p>'
+      + '<div class="proj-intro-grid">'
+      +   '<div class="proj-intro-main">'
+      +     '<p class="proj-intro-context">' + p.context + '</p>'
+      +     '<div class="proj-intro-po">' + po + '</div>'
+      +   '</div>'
+      +   '<aside class="proj-intro-side">' + side + '</aside>'
+      + '</div>';
+  } else {
+    // Classic header: eyebrow · title · lead · timeline meta row
+    header.classList.remove('proj-header--intro');
+    var metaHTML = p.meta.map(function(m){
+      return '<div class="proj-meta-item"><h4>' + m.l + '</h4><p>' + m.v + '</p></div>';
+    }).join('');
+    header.innerHTML =
+        '<h1 class="proj-title">' + p.title + '</h1>'
+      + '<span class="proj-eyebrow">' + p.eye + '</span>'
+      + '<p class="proj-lead">' + p.lead + '</p>'
+      + '<div class="proj-timeline"><span class="proj-timeline-label">Project timeline</span>'
+      +   '<div class="proj-meta">' + metaHTML + '</div></div>';
+  }
   document.getElementById('ph-body').innerHTML = p.sections.map(function(s, i){
     if (s.layout === 'text-only') {
       var subHTML2 = s.sub ? '<span class="proj-section-sub">' + s.sub + '</span>' : '';
