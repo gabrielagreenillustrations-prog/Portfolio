@@ -151,6 +151,22 @@ const PROJECTS = {
   }
 };
 
+/* URL slugs — one clean, shareable path per case study. Edit a value here to
+   change a project's public URL (e.g. '/n1co-assistant'). Keys must match the
+   PROJECTS keys above. SLUG_TO_PROJECT is the reverse lookup used on load. */
+const PROJECT_SLUGS = {
+  smartons: 'smartons',
+  loyalty:  'loyalty-redesign',
+  ach:      'ach-deposits',
+  aichat:   'n1co-assistant',
+  premium:  'premium-plans',
+  aisim:    'ai-simulator',
+  kb:       'knowledge-base'
+};
+const SLUG_TO_PROJECT = Object.keys(PROJECT_SLUGS).reduce(function(acc, id){
+  acc[PROJECT_SLUGS[id]] = id; return acc;
+}, {});
+
 function getImg(key) {
   return SIMGS[key] || null;
 }
