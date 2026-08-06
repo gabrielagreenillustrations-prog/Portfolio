@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/((?!assets/|styles/|scripts/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}

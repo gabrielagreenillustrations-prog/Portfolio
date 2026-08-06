@@ -3,7 +3,12 @@
    menu, and the contact form. Classic script; depends on globals from
    data/projects.js (PROJECTS, getImg). Loaded after it, before ticker.js.
    ============================================================================ */
-function goPage(id) {
+/* Top-level pages that map to a clean URL. Projects get their own slug
+   (see PROJECT_SLUGS in data/projects.js) and are handled separately. */
+var PAGE_PATHS = { home: '/', about: '/about', cv: '/cv', contact: '/contact' };
+
+/* renderPage — swap which .page is visible + sync nav highlight. No URL change. */
+function renderPage(id) {
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   document.getElementById('page-' + id).classList.add('active');
   document.querySelectorAll('.nav-links a[data-page]').forEach(function(a){
@@ -12,9 +17,19 @@ function goPage(id) {
   window.scrollTo(0,0);
 }
 
-function goProject(id) {
+/* goPage — render a top-level page AND push its URL (unless replaying history). */
+function goPage(id, opts) {
+  renderPage(id);
+  if (!opts || !opts.noPush) {
+    var path = PAGE_PATHS[id] || '/';
+    if (location.pathname !== path) history.pushState({ page: id }, '', path);
+  }
+}
+
+/* renderProject — build the detail page markup for a project. No URL change. */
+function renderProject(id) {
   var p = PROJECTS[id];
-  if(!p) return;
+  if(!p) return false;
   var heroWrap = document.querySelector('#page-project .proj-hero');
   heroWrap.classList.toggle('proj-hero--contain', !!p.heroContain);
   var vid = getVid(id);
@@ -65,8 +80,34 @@ function goProject(id) {
       + '<p class="proj-section-desc">' + s.desc + '</p>'
       + '</div></div>';
   }).join('');
-  goPage('project');
+  renderPage('project');
+  return true;
 }
+
+/* goProject — render a case study AND push its clean URL (e.g. /n1co-assistant). */
+function goProject(id, opts) {
+  if (!renderProject(id)) return;
+  if (!opts || !opts.noPush) {
+    var slug = PROJECT_SLUGS[id];
+    if (slug && location.pathname !== '/' + slug) {
+      history.pushState({ project: id }, '', '/' + slug);
+    }
+  }
+}
+
+/* routeFromLocation — read the current URL and show the matching view. Used on
+   first load and on browser back/forward. Never pushes a new history entry. */
+function routeFromLocation() {
+  var path = location.pathname.replace(/^\/+|\/+$/g, '');
+  if (path === '') { renderPage('home'); return; }
+  if (PAGE_PATHS[path]) { renderPage(path); return; }
+  var projId = SLUG_TO_PROJECT[path];
+  if (projId) { renderProject(projId); return; }
+  renderPage('home'); // unknown path → fall back to Work
+}
+
+window.addEventListener('popstate', routeFromLocation);
+routeFromLocation(); // resolve the initial URL on load
 
 document.querySelectorAll('.pcard').forEach(function(c){
   var btn = c.querySelector('.pcard-btn');
