@@ -84,25 +84,29 @@ function renderProject(id) {
   return true;
 }
 
-/* goProject — render a case study AND push its clean URL (e.g. /n1co-assistant). */
+/* goProject — render a case study AND push its clean URL (e.g. /work/n1co-assistant). */
 function goProject(id, opts) {
   if (!renderProject(id)) return;
   if (!opts || !opts.noPush) {
     var slug = PROJECT_SLUGS[id];
-    if (slug && location.pathname !== '/' + slug) {
-      history.pushState({ project: id }, '', '/' + slug);
+    var path = '/work/' + slug;
+    if (slug && location.pathname !== path) {
+      history.pushState({ project: id }, '', path);
     }
   }
 }
 
 /* routeFromLocation — read the current URL and show the matching view. Used on
-   first load and on browser back/forward. Never pushes a new history entry. */
+   first load and on browser back/forward. Never pushes a new history entry.
+   Case studies live under /work/<slug>; top-level pages keep their own path. */
 function routeFromLocation() {
   var path = location.pathname.replace(/^\/+|\/+$/g, '');
-  if (path === '') { renderPage('home'); return; }
+  if (path === '' || path === 'work') { renderPage('home'); return; }
   if (PAGE_PATHS[path]) { renderPage(path); return; }
-  var projId = SLUG_TO_PROJECT[path];
-  if (projId) { renderProject(projId); return; }
+  if (path.indexOf('work/') === 0) {
+    var projId = SLUG_TO_PROJECT[path.slice(5)];
+    if (projId) { renderProject(projId); return; }
+  }
   renderPage('home'); // unknown path → fall back to Work
 }
 
