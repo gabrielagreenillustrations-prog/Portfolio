@@ -137,7 +137,7 @@ const PROJECTS = {
     eye:'n1co technologies · 2023 · Product Design',
     title:'Loyalty Program Redesign',
     lead:'Redesigning a loyalty economy to increase user engagement while reducing reward costs.',
-    context:'n1co\'s Loyalty Program was designed to reward users for using the app through co1ns, a virtual currency that could be exchanged for products in the n1co Shop.<br><br>When I joined the company, the vision had already been defined as a gamified experience, but after working on the product and learning more about gamification principles, I realized the biggest opportunity wasn\'t improving the interface — it was redesigning the progression system itself.',
+    context:'n1co\'s Loyalty Program was designed to reward users for using the app through co1ns, a virtual currency that could be exchanged for products in the n1co Shop.',
     problem:'The existing loyalty program struggled to motivate users and clearly communicate progression. Users were confused by leveling mechanics, feared spending their co1ns because they associated them with their level, and the program rewarded all users equally, making the reward model increasingly costly and unsustainable for the business.',
     outcome:'Redesigned the loyalty program into an XP-based progression system with tiered cashback, achievements, and clearer progression mechanics. The new experience improved users\' understanding and motivation while creating a more sustainable reward model aligned with engagement.',
     meta:[{l:'Role',v:'Product Designer'},{l:'Timeline',v:'6–8 weeks'},{l:'Team',v:'Product Manager · Backend Engineers · Marketing · Product Designer'}],
