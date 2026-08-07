@@ -86,7 +86,7 @@ function renderProject(id) {
       }).join('');
       return '<div class="proj-section proj-section--process">'
         + '<div class="proj-process-left">'
-        +   '<h2 class="proj-section-title">' + s.title + '</h2>'
+        +   (s.title ? '<h2 class="proj-section-title">' + s.title + '</h2>' : '')
         +   '<div class="proj-section-desc">' + s.desc + '</div>'
         + '</div>'
         + '<div class="proj-process-right">' + steps + '</div>'

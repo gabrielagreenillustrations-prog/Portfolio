@@ -74,11 +74,11 @@ const PROJECTS = {
     // Subtitle → big description; description → context paragraph (matches the intro layout).
     lead:'Conversational experience with AI inside the fintech n1co mobile app for reducing crowded customer support channels.',
     context:'n1co is a Salvadoran fintech focused on making digital financial experiences more accessible, helping users manage their money without needing to visit a bank.<br><br>As the product matured, users increasingly relied on customer support for simple questions about transactions, cashback, payment methods, and account information.',
-    problem:'This exposed a problem I had already identified while working on another initiative: the transaction experience itself. At the same time, leadership wanted to explore how AI could become part of the product experience.<br><br>The vision was ambitious: build an AI financial assistant capable of helping users proactively manage their finances. The challenge was that this vision had no defined scope. I had one week to transform that idea into something realistic enough to present to leadership.',
+    problem:'This exposed a problem I had already identified while working on another initiative: the transaction experience itself. At the same time, leadership wanted to explore how AI could become part of the product experience.',
     outcome:'I researched and designed the experience and interface for a conversational assistant agent and its identity, supported with AI, and trained the language model to prevent vulnerable scenarios.',
     meta:[{l:'Role',v:'Product Designer'},{l:'Timeline',v:'3 weeks'},{l:'Team',v:'Solo designer'}],
     sections:[
-      {layout:'process',title:'The challenge',
+      {layout:'process',
         desc:'<p class="proj-hmw">How might we reduce support requests while creating an AI experience users could actually trust with their financial information?</p><p>From the beginning, I knew this couldn\'t simply become another chatbot. As an active AI user myself, I had already experienced how powerful, but also unpredictable, large language models could be.</p><p>If users were going to ask about their money, transactions, or even perform financial actions, the assistant couldn\'t improvise answers.</p>',
         steps:[
           {n:'01',label:'Week 1',title:'Research, Design & Train the AI',desc:'I researched conversational AI patterns, defined the assistant experience, and designed the first user flows. To validate behaviors and tone of voice, I created and trained a Gemini Gem using n1co\'s business rules, brand guidelines, and sample transaction data before presenting the first concept to leadership.'},
