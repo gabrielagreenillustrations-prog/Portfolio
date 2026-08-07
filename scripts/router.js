@@ -77,12 +77,27 @@ function renderProject(id) {
       +   '<div class="proj-meta">' + metaHTML + '</div></div>';
   }
   document.getElementById('ph-body').innerHTML = p.sections.map(function(s, i){
+    if (s.layout === 'process') {
+      // Two-column: narrative (left) + numbered process steps (right).
+      var steps = (s.steps || []).map(function(st){
+        return '<div class="proj-step"><span class="proj-step-n">' + st.n + '</span>'
+          + '<div><h4 class="proj-step-title"><span class="proj-step-label">' + st.label + '</span> ' + st.title + '</h4>'
+          + '<div class="proj-step-desc">' + st.desc + '</div></div></div>';
+      }).join('');
+      return '<div class="proj-section proj-section--process">'
+        + '<div class="proj-process-left">'
+        +   '<h2 class="proj-section-title">' + s.title + '</h2>'
+        +   '<div class="proj-section-desc">' + s.desc + '</div>'
+        + '</div>'
+        + '<div class="proj-process-right">' + steps + '</div>'
+        + '</div>';
+    }
     if (s.layout === 'text-only') {
       var subHTML2 = s.sub ? '<span class="proj-section-sub">' + s.sub + '</span>' : '';
       return '<div class="proj-section proj-section--text-only"><div>'
         + '<h2 class="proj-section-title">' + s.title + '</h2>'
         + subHTML2
-        + '<p class="proj-section-desc">' + s.desc + '</p>'
+        + '<div class="proj-section-desc">' + s.desc + '</div>'
         + '</div></div>';
     }
     var sVid = s.vid ? getVid(s.vid) : null;
@@ -104,7 +119,7 @@ function renderProject(id) {
       + '<div>'
       + '<h2 class="proj-section-title">' + s.title + '</h2>'
       + subHTML
-      + '<p class="proj-section-desc">' + s.desc + '</p>'
+      + '<div class="proj-section-desc">' + s.desc + '</div>'
       + '</div></div>';
   }).join('');
   renderPage('project');
