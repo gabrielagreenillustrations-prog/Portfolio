@@ -14,7 +14,8 @@
 .pcard-meta{font-size:var(--fs-xs);color:var(--color-ink-55);font-weight:var(--fw-medium);margin-top:var(--space-1)}
 /* Phone-frame card — beige bg, portrait video/image centred without cropping */
 .pcard-thumb--phone{background:var(--c-sand-100);display:flex;align-items:center;justify-content:center}
-.pcard-thumb--phone video,.pcard-thumb--phone img{width:auto;height:82%;aspect-ratio:auto;object-fit:contain;border-radius:28px}
+.pcard-thumb--phone video,.pcard-thumb--phone img{width:auto;height:82%;max-width:calc(100% - 24px);aspect-ratio:auto;object-fit:contain;border-radius:28px}
+.pcard:hover .pcard-thumb--phone video,.pcard:hover .pcard-thumb--phone img{transform:none}
 /* Desktop/UI video card — beige bg, video contained with 40px side gutters */
 .pcard-thumb--vid{background:var(--c-sand-100);display:flex;align-items:center;justify-content:center}
 .pcard-thumb--vid video{width:calc(100% - 80px);height:auto;max-height:100%;aspect-ratio:auto;object-fit:contain}

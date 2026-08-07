@@ -32,7 +32,7 @@ function renderProject(id) {
   if(!p) return false;
   var heroWrap = document.querySelector('#page-project .proj-hero');
   heroWrap.classList.toggle('proj-hero--contain', !!p.heroContain);
-  var vid = getVid(id);
+  var vid = p.heroVid ? getVid(p.heroVid) : getVid(id);
   var src = getImg(id);
   if (p.heroType === 'phone' && vid) {
     heroWrap.innerHTML = '<div class="proj-hero-phone-frame"><video src="' + vid + '" autoplay loop muted playsinline></video></div>';
@@ -92,32 +92,60 @@ function renderProject(id) {
         + '<div class="proj-process-right">' + steps + '</div>'
         + '</div>';
     }
+    if (s.layout === 'full') {
+      // Full-width contained media (wide diagrams / flows) with optional heading + prose above.
+      var fVid = s.vid ? getVid(s.vid) : null;
+      var fImg = s.img ? getImg(s.img) : null;
+      var fMedia = fVid ? '<video src="' + fVid + '" autoplay loop muted playsinline></video>'
+        : fImg ? '<img src="' + fImg + '" alt="' + (s.title || '') + '"/>' : '';
+      return '<div class="proj-section proj-section--full">'
+        + (s.title ? '<h2 class="proj-section-title">' + s.title + '</h2>' : '')
+        + (s.desc ? '<div class="proj-section-desc">' + s.desc + '</div>' : '')
+        + '<div class="proj-full-media' + (s.crop ? ' proj-full-media--crop' : '') + '">' + fMedia + '</div>'
+        + '</div>';
+    }
+    if (s.layout === 'cols') {
+      // Two-column text: optional heading on top, left/right prose columns below (no image).
+      var colsCls = 'proj-section proj-section--cols' + (s.size === 'lg' ? ' proj-section--cols-lg' : '');
+      return '<div class="' + colsCls + '">'
+        + (s.title ? '<h2 class="proj-section-title">' + s.title + '</h2>' : '')
+        + (s.desc ? '<div class="proj-section-desc proj-cols-intro">' + s.desc + '</div>' : '')
+        + '<div class="proj-cols-grid">'
+        +   '<div class="proj-section-desc">' + (s.left || '') + '</div>'
+        +   '<div class="proj-section-desc">' + (s.right || '') + '</div>'
+        + '</div></div>';
+    }
     if (s.layout === 'text-only') {
       var subHTML2 = s.sub ? '<span class="proj-section-sub">' + s.sub + '</span>' : '';
-      return '<div class="proj-section proj-section--text-only"><div>'
-        + '<h2 class="proj-section-title">' + s.title + '</h2>'
+      return '<div class="proj-section proj-section--text-only' + (s.wide ? ' proj-section--wide' : '') + '"><div>'
+        + (s.title ? '<h2 class="proj-section-title">' + s.title + '</h2>' : '')
         + subHTML2
         + '<div class="proj-section-desc">' + s.desc + '</div>'
         + '</div></div>';
     }
     var sVid = s.vid ? getVid(s.vid) : null;
     var imgSrc = s.img ? getImg(s.img) : null;
+    var pdfSrc = s.pdf ? getPdf(s.pdf) : null;
     var imgHTML;
     if (sVid) {
       imgHTML = '<video src="' + sVid + '" autoplay loop muted playsinline></video>';
+    } else if (pdfSrc) {
+      imgHTML = '<iframe src="' + pdfSrc + '" class="proj-section-pdf" title="' + (s.title || '') + '"></iframe>';
     } else if (imgSrc) {
-      var imgStyle = s.style === 'phone' ? 'border-radius:0;width:100%;height:100%' : 'border-radius:0;width:100%;height:100%;object-fit:cover';
-      imgHTML = '<img src="' + imgSrc + '" alt="' + s.title + '" style="' + imgStyle + '"/>';
+      var imgStyle = s.style === 'phone' ? 'border-radius:0;width:100%;height:100%'
+        : s.style === 'contain' ? 'border-radius:0;width:100%;height:auto'
+        : 'border-radius:0;width:100%;height:100%;object-fit:cover';
+      imgHTML = '<img src="' + imgSrc + '" alt="' + (s.title || '') + '" style="' + imgStyle + '"/>';
     } else {
-      imgHTML = '<div class="proj-section-img-fill">' + s.title + '</div>';
+      imgHTML = '<div class="proj-section-img-fill">' + (s.title || '') + '</div>';
     }
     var cls = 'proj-section' + (s.flip ? ' rev' : '');
     var subHTML = s.sub ? '<span class="proj-section-sub">' + s.sub + '</span>' : '';
-    var imgCls = 'proj-section-img' + (s.style === 'phone' ? ' proj-section-img--phone' : s.style === 'vid' ? ' proj-section-img--vid' : '');
+    var imgCls = 'proj-section-img' + (s.style === 'phone' ? ' proj-section-img--phone' : s.style === 'vid' ? ' proj-section-img--vid' : s.style === 'contain' ? ' proj-section-img--contain' : pdfSrc ? ' proj-section-img--pdf' : '');
     return '<div class="' + cls + '">'
       + '<div class="' + imgCls + '">' + imgHTML + '</div>'
       + '<div>'
-      + '<h2 class="proj-section-title">' + s.title + '</h2>'
+      + (s.title ? '<h2 class="proj-section-title">' + s.title + '</h2>' : '')
       + subHTML
       + '<div class="proj-section-desc">' + s.desc + '</div>'
       + '</div></div>';

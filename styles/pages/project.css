@@ -6,7 +6,7 @@
 .proj-hero{max-width:var(--container-max);margin:var(--space-8) auto 0;padding:0 var(--space-12)}
 .proj-hero img,.proj-hero video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-card);display:block}
 .proj-hero--contain img{aspect-ratio:auto;object-fit:contain}
-.proj-header{max-width:var(--container-max);margin:0 auto;padding:var(--space-12) var(--container-pad) 0}
+.proj-header{max-width:var(--container-max);margin:0 auto var(--space-16);padding:var(--space-12) var(--container-pad) 0} /* 64px gap to .proj-body */
 .proj-eyebrow{font-size:var(--fs-2xs);font-weight:var(--fw-bold);letter-spacing:var(--ls-widest);text-transform:uppercase;color:var(--color-ink-55);margin-bottom:var(--space-3);display:block}
 .proj-title{font-family:var(--font-heading);font-size:var(--fs-h1-project);font-weight:var(--fw-bold);line-height:var(--lh-tight);letter-spacing:var(--ls-tighter);margin-bottom:var(--space-5)}
 .proj-lead{font-size:var(--fs-lead);color:var(--color-ink-55);line-height:var(--lh-loose);max-width:none;margin-bottom:var(--space-10)}
@@ -18,7 +18,7 @@
 /* Intro-style header (reference layout) — title · description · two columns:
    left = context + Problem/Outcome, right = Role/Timeline/Team. Opt-in via a
    project's `context` field; classic header is untouched. */
-.proj-header--intro{padding-bottom:var(--space-6)} /* ≥24px before first content section */
+.proj-header--intro{padding-bottom:0} /* gap to body handled by .proj-header margin (64px) */
 .proj-header--intro .proj-intro-desc{font-family:var(--font-heading);font-size:var(--fs-h3);font-weight:var(--fw-medium);line-height:var(--lh-snug);letter-spacing:var(--ls-tight);color:var(--color-ink-55);max-width:none;margin:var(--space-3) 0 var(--space-12)}
 .proj-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:var(--space-16);align-items:start}
 .proj-intro-context{font-size:var(--fs-lead);color:var(--color-ink-55);line-height:var(--lh-loose);max-width:none;margin-bottom:var(--space-12)}
@@ -36,7 +36,7 @@
 }
 
 .proj-body{max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad) var(--space-24)}
-.proj-section{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:center;margin-bottom:var(--space-20)}
+.proj-section{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:start;margin-bottom:100px}
 .proj-section.rev{direction:rtl}
 .proj-section.rev>*{direction:ltr}
 .proj-section-img{border-radius:var(--radius-card);overflow:hidden;aspect-ratio:4/3;background:var(--color-placeholder);box-shadow:var(--shadow-img)}
@@ -45,14 +45,15 @@
 .proj-section-sub{display:block;font-size:var(--fs-lg);font-weight:var(--fw-medium);color:var(--color-ink-55);margin-bottom:var(--space-3);font-style:italic}
 .proj-section-desc{font-size:var(--fs-lg);color:var(--color-ink-55);line-height:var(--lh-loose)}
 /* Rich desc content (paragraphs + bullet lists) — desc is now a <div>. */
-.proj-section-desc>p{margin-bottom:var(--space-4)}
+.proj-section-desc>p{margin-bottom:var(--space-6)}
 .proj-section-desc>p:last-child{margin-bottom:0}
 .proj-section-desc ul{margin:var(--space-3) 0 var(--space-4);padding-left:var(--space-6);list-style:disc}
 .proj-section-desc li{margin-bottom:var(--space-2)}
 .proj-section-desc li:last-child{margin-bottom:0}
 /* "The challenge" process layout — narrative left, numbered steps right. */
 .proj-hmw{font-family:var(--font-heading);font-size:var(--fs-h4);font-weight:var(--fw-bold);line-height:var(--lh-snug);letter-spacing:var(--ls-tight-sm);color:var(--color-ink);margin-bottom:var(--space-5)}
-.proj-section--process{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:start;margin-bottom:var(--space-20)}
+.proj-hmw--sm{font-family:var(--font-heading);font-size:clamp(1rem,1.6vw,1.35rem);font-weight:var(--fw-bold);line-height:var(--lh-snug);letter-spacing:var(--ls-tight-sm);color:var(--color-ink);margin-bottom:var(--space-5)}
+.proj-section--process{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:start;margin-bottom:100px}
 .proj-process-right{display:flex;flex-direction:column;gap:var(--space-8)}
 .proj-step{display:flex;gap:var(--space-5)}
 .proj-step-n{font-family:var(--font-heading);font-size:var(--fs-h4);font-weight:var(--fw-bold);color:var(--color-ink-15);line-height:var(--lh-none);flex-shrink:0}
@@ -74,8 +75,54 @@
 .proj-section-img--vid video{width:calc(100% - 80px) !important;height:auto !important;max-height:100% !important;object-fit:contain !important}
 
 /* Text-only section — no image column, prose centred */
-.proj-section--text-only{display:block;max-width:65ch;margin-left:auto;margin-right:auto;text-align:center}
+.proj-section--text-only{display:block;max-width:72ch;margin:0 0 100px;text-align:left}
 .proj-section--text-only .proj-section-title{margin-bottom:var(--space-3)}
+/* Two-column text section — heading on top, left/right prose columns (no image). */
+.proj-section--cols{display:block;margin-bottom:100px}
+.proj-section--cols .proj-section-title{margin-bottom:var(--space-6)}
+.proj-cols-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:start}
+.proj-cols-intro{margin-bottom:var(--space-8)}
+@media (max-width:768px){.proj-cols-grid{grid-template-columns:1fr;gap:var(--space-10)}}
+/* Full-width contained media (wide diagrams / flows) with optional heading + prose above. */
+.proj-section--full{display:block;margin-bottom:100px}
+.proj-section--full .proj-section-title{margin-bottom:var(--space-3)}
+.proj-section--full .proj-section-desc{margin-bottom:var(--space-6);max-width:none}
+.proj-full-media{border-radius:var(--radius-card);overflow:hidden;background:var(--color-bg);border:1px solid var(--color-ink-15)}
+.proj-full-media img,.proj-full-media video{width:100%;height:auto;display:block}
+/* Landscape-crop variant — full width but max-height constrained so image doesn't tower. */
+.proj-full-media--crop{max-height:420px}
+.proj-full-media--crop img{height:100% !important;object-fit:cover !important}
+/* Contained image column — portrait/transparent art that shouldn't be cropped. */
+.proj-section-img--contain{background:var(--color-bg);box-shadow:none;display:flex;align-items:center;justify-content:center}
+.proj-section-img--contain img{object-fit:contain !important;height:100% !important;width:100% !important}
+/* PDF embed column — fixed height iframe, no aspect-ratio override. */
+.proj-section-img--pdf{aspect-ratio:unset;height:640px;background:var(--c-sand-100)}
+.proj-section-pdf{width:100%;height:100%;border:none;display:block;border-radius:0}
+/* Featured cols section — larger, bolder text for key metrics / outcomes. */
+.proj-section--cols-lg .proj-section-desc{font-size:var(--fs-2xl);font-weight:var(--fw-bold);line-height:var(--lh-normal)}
+.proj-section--cols-lg .proj-section-desc strong{font-size:var(--fs-lead);letter-spacing:var(--ls-tight-sm)}
+/* Callout / info box — highlighted insight with leading icon. */
+.proj-callout{display:flex;gap:var(--space-5);padding:var(--space-6);border-radius:var(--radius-card);background:var(--color-primary);margin-bottom:0}
+.proj-callout svg{flex-shrink:0;margin-top:3px;color:var(--color-on-dark-65)}
+.proj-callout p{flex:1;font-size:var(--fs-lg);color:var(--color-on-dark);line-height:var(--lh-loose);margin-bottom:0 !important}
+/* h4-styled label inside a section desc (e.g. "Beyond XP, I also introduced:"). */
+.proj-desc-h4{font-family:var(--font-heading);font-size:var(--fs-h4);font-weight:var(--fw-bold);line-height:var(--lh-snug);letter-spacing:var(--ls-tight-sm);color:var(--color-ink);margin-bottom:var(--space-3) !important}
+/* h6 sub-label inside section columns */
+.proj-section-desc h6{font-family:var(--font-heading);font-size:var(--fs-2xl);font-weight:var(--fw-semibold);color:var(--color-ink);line-height:var(--lh-snug);margin-bottom:var(--space-3)}
+.proj-section-desc h6:not(:first-child){margin-top:var(--space-8)}
+/* KPI metric components for stats sections. */
+.proj-stat-group{font-size:var(--fs-2xl);font-weight:var(--fw-bold);color:var(--color-ink);line-height:var(--lh-snug);margin:var(--space-8) 0 var(--space-4)}
+.proj-stat-group:first-child{margin-top:0}
+.proj-stat{display:flex;align-items:baseline;gap:var(--space-3);margin-bottom:var(--space-4)}
+.proj-stat-value{font-size:var(--fs-2xl);font-weight:var(--fw-bold);color:var(--color-ink);line-height:var(--lh-none);flex-shrink:0}
+.proj-stat p{font-size:var(--fs-lg);color:var(--color-ink-55);line-height:var(--lh-normal);margin-bottom:0 !important}
+/* Wide text-only section — removes max-width so text spans the full section. */
+.proj-section--text-only.proj-section--wide{max-width:none}
+/* Before/after comparison table inside a section desc. */
+.proj-table{width:100%;border-collapse:collapse;font-size:var(--fs-md);margin-top:0}
+.proj-table th{text-align:left;font-weight:var(--fw-bold);color:var(--color-ink);padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--color-ink-15)}
+.proj-table td{color:var(--color-ink-55);padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--color-ink-15);line-height:var(--lh-snug);vertical-align:top}
+.proj-table tr:last-child td{border-bottom:none}
 
 .proj-cta{max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad) var(--space-24);text-align:center;border-top:1px solid var(--color-ink-15);padding-top:var(--space-16)}
 .proj-cta h3{font-family:var(--font-heading);font-size:var(--fs-h3);font-weight:var(--fw-bold);letter-spacing:var(--ls-tight);margin-bottom:var(--space-3)}
