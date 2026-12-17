@@ -55,7 +55,7 @@ Three mechanics layered on top of the new economy:
 
 ## My Role
 
-**UX/UI Designer** at n1co technologies (2022–2023).
+**UX/UI Designer** at n1co technologies (2024).
 
 Worked on the end-to-end redesign of the loyalty experience, including the rank progression system, cashback boosts, and activity point architecture.
 

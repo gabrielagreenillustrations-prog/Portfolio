@@ -72,13 +72,13 @@ function getPdf(k){ return SPDFS[k] || null; }
 
 const PROJECTS = {
   smartons:{
-    eye:'Atomchat · 2024 · AI SaaS',
+    eye:'Atomchat · AI SaaS',
     title:'Smartons — AI agents',
     lead:'Designing an AI-powered experience that transformed complex conversational flows into intelligent, scalable agents.',
     context:'AtomChat helps businesses automate conversations across channels like WhatsApp through visual conversation flows. As customers grew, those flows became increasingly difficult to build, maintain, and scale, making automation slower instead of simpler.',
     problem:'Designing a chatbot meant anticipating every possible user response, creating dozens of branches, and maintaining increasingly complex decision trees. What started as simple automation quickly became difficult to understand, expensive to maintain, and frustrating for both creators and end users.',
     outcome:'I designed Smartons, AI agents capable of understanding user intent instead of relying on predefined branches. This reduced flow complexity, accelerated setup time, and created a more scalable way to design conversational experiences.',
-    meta:[{l:'Role',v:'Lead Product Designer'},{l:'Timeline',v:'2024'},{l:'Status',v:'Shipped ✓'}],
+    meta:[{l:'Role',v:'Lead Product Designer'},{l:'Status',v:'Shipped ✓'}],
     sections:[
       {img:'smartons-before',title:'Understanding the complexity',desc:'Before thinking about AI, I needed to understand why customers struggled with the existing Flow Builder. I mapped the experience, identified the points where complexity increased, and researched how conversational products were evolving from rule-based systems toward intent-based interactions. The goal wasn\'t to replace flows, but to simplify how people created them.',flip:false},
       {layout:'cols',title:'Designing the AI model',left:'<p>One of the biggest design challenges was making AI flexible without making it unpredictable. Instead of creating a completely open AI, we designed a dual-prompt model. The platform controlled the system behavior, while users customized each Smarton with its own purpose, tone, and knowledge. This gave businesses flexibility without compromising consistency or safety.</p>',right:'<h6>Integrating AI into the product</h6><p>The challenge wasn\'t only creating AI agents — it was integrating them naturally into an existing product. I designed how users would create, configure, and manage Smartons inside the Flow Builder while keeping the learning curve low and reusing familiar interaction patterns.</p>'},
@@ -118,13 +118,13 @@ const PROJECTS = {
   },
   ach:{
     heroContain:true,
-    eye:'Hapi app · 2024 · Fintech',
+    eye:'Hapi app · Fintech',
     title:'ACH deposits',
     lead:'What looked like a straightforward feature addition turned into a UX challenge about constraint, trust, and designing for a market that doesn\'t forgive ambiguity with money.',
     context:'Hapi wanted to let LATAM investors move money in and out more easily by adding ACH transfers. But infrastructure and provider limits meant it couldn\'t live inside the existing transfers module — forcing a separate, non-standard entry point in a product where trust with money is everything.',
     problem:'ACH couldn\'t be integrated into the existing transfers module — provider limitations required a separate entry point via a banner. The challenge: make a non-standard money-movement flow feel trustworthy and intentional.',
     outcome:'+38% adoption post-launch, 72% completion on initiated transfers, −25% money-movement support tickets, and +18% repeat transfers within 30 days. Clear intent, full fee breakdowns, and explicit USD codes turned a constraint into a clearer experience.',
-    meta:[{l:'Role',v:'Product Designer'},{l:'Timeline',v:'2024'},{l:'Type',v:'End-to-end flow'}],
+    meta:[{l:'Role',v:'Product Designer'},{l:'Type',v:'End-to-end flow'}],
     sections:[
       {img:'ach-challenge',title:'A constraint that became the design challenge',desc:'ACH transfers couldn\'t be integrated into the existing transfers module — infrastructure and third-party provider limitations required a separate entry point. The UX implication was real: users expect all money movement in one place. Instead, ACH launched via a banner. The design challenge became making a non-standard entry point feel trustworthy and intentional in a financial context.',flip:false},
       {img:'ach-structure',title:'Structure by intent, adapted by country',desc:'The flow opens with a single decision: deposit or withdraw. This framing keeps users oriented before any complexity is introduced. From there, the UI adapts to the user\'s country — the number of available methods varies significantly across LATAM, so the interface had to work cleanly with one method or several, without breaking in either case.',flip:true},
@@ -134,7 +134,7 @@ const PROJECTS = {
     ]
   },
   loyalty:{
-    eye:'n1co technologies · 2023 · Product Design',
+    eye:'n1co technologies · Product Design',
     title:'Loyalty Program Redesign',
     lead:'Redesigning a loyalty economy to increase user engagement while reducing reward costs.',
     context:'n1co\'s Loyalty Program was designed to reward users for using the app through co1ns, a virtual currency that could be exchanged for products in the n1co Shop.',
@@ -164,13 +164,13 @@ const PROJECTS = {
     ]
   },
   premium:{
-    eye:'n1co technologies · 2024 · Fintech',
+    eye:'n1co technologies · Fintech',
     title:'Premium plans',
     lead:'Designing the upgrade path that converts free users into paying subscribers — built from scratch for two distinct audience segments.',
     context:'n1co needed an upgrade path to convert free users into paying subscribers — built from scratch for two very different audiences with different needs and price sensitivity.',
     problem:'How might we convert free users into paying subscribers across two distinct segments — Junior (18–27, first premium plan) and Plus (28–35, higher expectations) — each requiring a different conversation about value?',
     outcome:'A frictionless upgrade journey — feature discovery → plan comparison → payment → onboarding — grounded in focus-group research and competitor benchmarking, delivered to dev and marketing with post-launch conversion tracking per cohort.',
-    meta:[{l:'Role',v:'UX Designer'},{l:'Timeline',v:'2024'},{l:'Team',v:'UX Lead · 2 POs'}],
+    meta:[{l:'Role',v:'UX Designer'},{l:'Team',v:'UX Lead · 2 POs'}],
     heroType:'phone',
     sections:[
       {img:'premium-personas',style:'phone',title:'Two distinct personas',desc:'Research revealed two buyer segments with different needs and price sensitivity. Junior: ages 18–27 — students, first-job holders, call center agents, and entrepreneurs looking for their first premium plan. Plus: ages 28–35 — salaried professionals with medium-high income and prior subscription experience who expect higher-value features and benefits.',flip:false},
@@ -180,13 +180,13 @@ const PROJECTS = {
     ]
   },
   kb:{
-    eye:'Atomchat · 2024 · AI Infrastructure',
+    eye:'Atomchat · AI Infrastructure',
     title:'Knowledge base module',
     lead:'A centralized file manager that lets multiple AI Agents (Smartons) share one source of truth — replacing fragmented, per-agent knowledge bases with a Drive-like library built for control, consistency, and easy maintenance.',
     context:'As Atomchat teams configured more Smartons, each AI agent managed its own knowledge base in isolation. The Knowledge Base module set out to give every agent one shared, Drive-like source of truth.',
     problem:'Each Smarton managed its own knowledge base, attaching files one by one — causing inconsistency between agents, no single source of truth, duplicated uploads, and fragmented updates where one document had to be edited inside every agent by hand.',
     outcome:'A centralized, Drive-like File Manager inside Settings: folders, uploads, rich metadata, and safe edit/replace/delete without breaking agent links. Scoped to a strong MVP to ship fast and validate before adding deeper agent-project relationships.',
-    meta:[{l:'Role',v:'Product Designer'},{l:'Timeline',v:'2024'},{l:'Team',v:'1 PM · 1 PO · 2 Devs'}],
+    meta:[{l:'Role',v:'Product Designer'},{l:'Team',v:'1 PM · 1 PO · 2 Devs'}],
     sections:[
       {img:'kb-problem',title:'The problem',desc:'As teams configured more Smartons, each AI agent managed its own knowledge base in isolation, attaching files one by one — causing inconsistency between agents, no single source of truth, duplicated uploads, and fragmented updates where changing one document meant editing it inside every Smarton by hand.',flip:false},
       {img:'kb-research',title:'Research & competitive analysis',desc:'I studied how CRMs and AI-agent tools solved knowledge bases. Most embedded the KB inside each agent rather than as a reusable, central library. AtomChat users wanted folder organization — a mental model close to Google Drive or Dropbox — inside a robust, multi-module product that demanded careful navigation and consistency.',flip:true},
@@ -197,13 +197,13 @@ const PROJECTS = {
     ]
   },
   aisim:{
-    eye:'Atomchat · 2024 · AI SaaS',
+    eye:'Atomchat · AI SaaS',
     title:'AI simulator',
     lead:'A feature that stress-tests conversational flows with AI before they go live — running hundreds of simulated conversations across customer profiles to surface failures, metrics, and confidence ahead of launch.',
     context:'Before launching a conversational flow in Atomchat, the only way to test it was to role-play conversations by hand inside the Flow Builder. The AI Simulator set out to stress-test flows at scale before they ever reached production.',
     problem:'The only way to test a flow was manually inside the Flow Builder — hours of hand role-playing before every launch, with no way to validate AI agents, prompt quality, or knowledge coverage at scale. Errors slipped into production and flooded support.',
     outcome:'A simulator that runs hundreds of AI conversations against a flow across customer profiles — surfacing failures, causes, and metrics. It grew across three versions into a strategic submodule inside Campaigns, giving teams confidence and data before going live.',
-    meta:[{l:'Role',v:'Product Designer'},{l:'Timeline',v:'2024'},{l:'Scope',v:'3 versions · 6 sprints'}],
+    meta:[{l:'Role',v:'Product Designer'},{l:'Scope',v:'3 versions · 6 sprints'}],
     sections:[
       {vid:'aisim-problem',style:'vid',title:'The problem',desc:'Before the AI Simulator, the only way to test a flow was manually inside the Flow Builder. Teams spent hours role-playing conversations by hand before every launch, with no way to validate AI agents, prompt quality, or knowledge-base coverage at scale — so errors slipped into production and flooded internal support.',flip:false},
       {vid:'aisim-simulating',style:'vid',title:'Simulating real conversations',desc:'The Simulator runs many AI conversations at once against a chosen flow. Users define the simulation — name, flow, volume, scenario type, and goal — and enrich realism with real conversation samples, customer-profile descriptions, and behavioral parameters like knowledge level, language complexity, response speed, and even emotional state.',flip:true},

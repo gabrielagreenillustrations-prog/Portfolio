@@ -15,20 +15,20 @@ El Salvador · Available for freelance & full-time
 **Portfolio publicado:** gabriela-landaverde.webflow.io
 
 ### Experiencia
-- **Atomchat** (2023–Now) · Remote · Product Designer on SaaS
+- **Atomchat** (Jan 2024–Now) · Remote · Product Designer on SaaS
   - Diseñó Smartons: AI-powered Flowbuilder (reemplaza branched flows con agentes conversacionales)
   - Diseñó Knowledge Base module para Smartons
   - 10+ componentes de design system con token architecture
   - UX research: SUS surveys + Maze sessions
-- **Hapi app** (2023–Now) · Remote · Product Designer
+- **Hapi app** (Nov 2025–Feb 2026) · Remote · Product Designer · Side project
   - Deposits flow end-to-end (ACH + card) con Coinflow integration
   - Investment portfolio dashboard
   - Arquitectó design token structure
   - Vibecoded componentes y submitió PRs
-- **n1co technologies** (2022–2023) · El Salvador · UX/UI Designer
+- **n1co technologies** (Jan–Dec 2024) · El Salvador · UX/UI Designer · Side project
   - Loyalty 2.0 (co1ns): rank progression, cashback boosts, Activity Points
   - Split y Credits features
-- **Siman.com** (2023) · El Salvador · UX/UI Designer
+- **Siman.com** (May–Dec 2023) · El Salvador · UX/UI Designer
 
 ### Educación
 - Universidad Católica de El Salvador · 2023 · Graphic Design
