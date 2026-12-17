@@ -191,13 +191,17 @@ document.querySelectorAll('.pcard').forEach(function(c){
 document.getElementById('burger').onclick = function(){ document.getElementById('mob').classList.add('open'); };
 function mobClose(){ document.getElementById('mob').classList.remove('open'); }
 
+/* Contact form — no backend: opens the visitor's email app with the message
+   ready to send, and says so (it never claims the message was already sent). */
+var CONTACT_EMAIL = 'agabriela.landaverde@gmail.com';
 document.getElementById('cform').onsubmit = function(e){
   e.preventDefault();
-  var b = this.querySelector('.cf-btn');
-  b.textContent = 'Sending…'; b.disabled = true;
-  var form = this;
-  setTimeout(function(){
-    document.getElementById('cf-ok').style.display = 'block';
-    form.reset(); b.textContent = 'Send message →'; b.disabled = false;
-  }, 1200);
+  var val = function(id){ return document.getElementById(id).value.trim(); };
+  if (!this.reportValidity()) return;
+  var subject = val('fs') || 'Portfolio contact from ' + val('fn');
+  var body = val('fm') + '\n\n' + val('fn') + '\n' + val('fe');
+  location.href = 'mailto:' + CONTACT_EMAIL
+    + '?subject=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(body);
+  document.getElementById('cf-ok').style.display = 'block';
 };
